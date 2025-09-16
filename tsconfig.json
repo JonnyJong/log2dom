@@ -1,0 +1,32 @@
+{
+	"compilerOptions": {
+		// Basic
+		"target": "ES2024",
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		// Checking
+		"strict": true,
+		"noImplicitAny": true,
+		"strictNullChecks": true,
+		"strictFunctionTypes": true,
+		"strictPropertyInitialization": true,
+		"noImplicitThis": true,
+		"alwaysStrict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noImplicitReturns": true,
+		"noFallthroughCasesInSwitch": true,
+		"allowJs": false,
+		"allowSyntheticDefaultImports": true,
+		"forceConsistentCasingInFileNames": true,
+		// Features
+		"esModuleInterop": true,
+		"resolveJsonModule": true,
+		"experimentalDecorators": true,
+		// Output
+		"sourceMap": false,
+		"removeComments": false,
+		"newLine": "lf",
+		"declaration": false,
+	}
+}

@@ -1,0 +1,32 @@
+{
+  "name": "log2dom",
+  "version": "1.0.0",
+  "description": "Log things to the DOM like devtools",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "vite",
+    "compile": "rolldown -c",
+    "prepublish": "pnpm compile"
+  },
+	"repository": {
+		"type": "git",
+		"url": "git://github.com/JonnyJong/log2dom.git"
+	},
+  "keywords": [
+    "logging",
+    "dom",
+    "devtools",
+    "console"
+  ],
+  "author": "jonnyjonny",
+  "license": "MIT",
+  "packageManager": "pnpm@10.16.1",
+  "devDependencies": {
+    "rolldown": "1.0.0-beta.38",
+    "rolldown-plugin-dts": "0.16.5",
+    "typescript": "5.9.2",
+    "vite": "7.1.5"
+  }
+}
