@@ -397,10 +397,16 @@ function renderObject(root: HTMLElement, obj: object) {
 	const proto = Object.getPrototypeOf(obj);
 	if (!proto) return;
 	// Obj: Getter
-	descriptors = toSort(
-		Object.entries(Object.getOwnPropertyDescriptors(proto)),
-		([a], [b]) => compareString(a, b),
-	);
+	descriptors = [];
+	let grandProto = proto;
+	while (grandProto) {
+		descriptors.push(
+			...Object.entries(Object.getOwnPropertyDescriptors(grandProto)),
+		);
+		grandProto = Object.getPrototypeOf(grandProto);
+	}
+	descriptors = descriptors.filter(([_, desc]) => !!desc.get);
+	descriptors = toSort(descriptors, ([a], [b]) => compareString(a, b));
 	// Array
 	if (Array.isArray(obj)) {
 		const item = $('div', 'item', 'getter');

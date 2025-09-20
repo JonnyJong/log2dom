@@ -152,4 +152,21 @@ document.addEventListener('DOMContentLoaded', () => {
 	log(err3);
 	warn(err3);
 	error(err3);
+	class A {
+		get a() {
+			return 'a';
+		}
+	}
+	class B extends A {
+		get b() {
+			return 'b';
+		}
+	}
+	class C extends B {
+		get c() {
+			return 'c';
+		}
+	}
+	const c = new C();
+	log(c);
 });
