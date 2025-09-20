@@ -478,12 +478,19 @@ function renderGetter(
 			}
 			case 'object':
 			case 'function': {
+				if (value === null) {
+					const newVE = $('span', 'item', 'value', 'null');
+					newVE.textContent = 'null';
+					item.append(newVE);
+					vE.remove();
+					return;
+				}
 				const newItem = $('details', 'item');
 				const summary = $('summary');
-				let vE = $('span', 'value');
-				if (typeof value === 'object') vE.append(...renderObjectPreview(value));
-				else vE = renderFunctionPreview(value);
-				summary.append(kE, ': ', vE);
+				let newVE = $('span', 'value');
+				if (typeof value === 'object') newVE.append(...renderObjectPreview(value));
+				else newVE = renderFunctionPreview(value);
+				summary.append(kE, ': ', newVE);
 				newItem.append(summary);
 				setupObject(newItem, value);
 				item.before(newItem);
