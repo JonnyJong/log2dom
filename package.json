@@ -1,6 +1,6 @@
 {
   "name": "log2dom",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Log things to the DOM like devtools",
   "main": "dist/index.js",
   "module": "dist/index.esm.js",
