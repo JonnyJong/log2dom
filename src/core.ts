@@ -446,7 +446,7 @@ function renderObject(root: HTMLElement, obj: object) {
 	const kE = $('span', 'key');
 	kE.textContent = '[[Prototype]]';
 	const vE = $('span', 'value');
-	vE.textContent = 'Object';
+	vE.textContent = getObjTypeName(proto);
 	summary.append(kE, ': ', vE);
 	item.append(summary);
 	setupObject(item, proto);
